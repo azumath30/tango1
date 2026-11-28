@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ハイテンポ英単語クイズ - Target 1900 Section 11</title>
+    <title>ハイテンポ英単語クイズ - Target 1900 (Sec 11-13)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         /* ==================== テーマ変数（ライト / セピア） ==================== */
@@ -94,6 +94,22 @@
         .control-btn:hover { background-color: var(--bg-subtle); }
         .control-btn:active { transform: scale(0.96); }
 
+        /* セクション選択ボタン */
+        .section-btn {
+            background-color: var(--bg-card);
+            color: var(--text-sub);
+            border: 2px solid var(--border-strong);
+            transition: all 0.12s ease;
+        }
+        .section-btn:hover {
+            border-color: var(--accent-color);
+        }
+        .section-btn.active {
+            background-color: var(--text-main);
+            color: var(--bg-card);
+            border-color: var(--text-main);
+        }
+
         /* 選択肢ボタン */
         .choice-btn {
             background-color: var(--bg-card);
@@ -174,9 +190,9 @@
 
     <!-- ==================== 共通トップバー（音声・テーマ切替） ==================== -->
     <header class="w-full max-w-4xl px-3 sm:px-6 pt-2.5 pb-1 flex justify-between items-center shrink-0 z-10">
-        <div class="text-xs sm:text-sm font-extrabold tracking-wider text-muted">
-            TARGET 1900 / SEC 11
-        </div>
+        <button id="home-header-btn" type="button" class="text-xs sm:text-sm font-extrabold tracking-wider text-muted hover:opacity-75 transition-opacity text-left">
+            TARGET 1900 / <span id="header-section-label">SEC 11</span>
+        </button>
         <div class="flex items-center gap-2">
             <button id="sound-toggle-btn" type="button" class="control-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5" aria-label="音声のオン・オフを切り替え">
                 <span id="sound-icon">🔊</span>
@@ -191,15 +207,38 @@
 
     <!-- ==================== スタート画面 ==================== -->
     <main id="start-screen" class="w-full max-w-2xl flex-grow px-4 py-3 flex flex-col items-center justify-between text-center fade-in">
-        <div class="w-full pt-2">
+        <div class="w-full pt-1">
             <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">英単語<br class="sm:hidden">スピードクイズ</h1>
-            <p class="text-sm sm:text-lg mt-1.5 text-sub font-bold">ランダム10問・タイムアタック</p>
+            <p class="text-sm sm:text-base mt-1 text-sub font-bold">全300語収録（1001〜1300）・ランダム10問</p>
+        </div>
+
+        <!-- 出題範囲（セクション）選択エリア -->
+        <div class="w-full card-surface rounded-2xl p-3.5 my-2.5 shadow-sm">
+            <div class="text-xs sm:text-sm font-extrabold text-muted mb-2 text-left">📚 出題範囲を選択</div>
+            <div id="section-selector" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button type="button" data-section="sec11" class="section-btn active px-2 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex flex-col items-center">
+                    <span>Section 11</span>
+                    <span class="text-[11px] opacity-80 font-mono">1001-1100</span>
+                </button>
+                <button type="button" data-section="sec12" class="section-btn px-2 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex flex-col items-center">
+                    <span>Section 12</span>
+                    <span class="text-[11px] opacity-80 font-mono">1101-1200</span>
+                </button>
+                <button type="button" data-section="sec13" class="section-btn px-2 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex flex-col items-center">
+                    <span>Section 13</span>
+                    <span class="text-[11px] opacity-80 font-mono">1201-1300</span>
+                </button>
+                <button type="button" data-section="all" class="section-btn px-2 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex flex-col items-center">
+                    <span>全範囲</span>
+                    <span class="text-[11px] opacity-80 font-mono">300語MIX</span>
+                </button>
+            </div>
         </div>
 
         <!-- ランキング表示エリア（スタート画面） -->
-        <div class="w-full card-surface rounded-2xl p-4 my-3 shadow-sm">
-            <div class="flex justify-between items-center mb-2.5">
-                <h2 class="text-base sm:text-lg font-extrabold">🏆 TOP 3 ランキング</h2>
+        <div class="w-full card-surface rounded-2xl p-3.5 my-2 shadow-sm">
+            <div class="flex justify-between items-center mb-2">
+                <h2 class="text-sm sm:text-base font-extrabold">🏆 TOP 3 ランキング（<span id="start-ranking-scope">Section 11</span>）</h2>
                 <button id="reset-ranking-start" type="button" class="text-xs px-2.5 py-1 rounded-lg border border-gray-400 text-muted hover:opacity-80 transition-opacity">
                     リセット
                 </button>
@@ -210,13 +249,13 @@
         </div>
 
         <!-- 操作ガイド -->
-        <div class="w-full subtle-surface rounded-xl px-4 py-2.5 text-xs sm:text-sm text-sub space-y-1 mb-3">
+        <div class="w-full subtle-surface rounded-xl px-3.5 py-2 text-xs sm:text-sm text-sub space-y-0.5 my-2">
             <p>解答：<strong>タップ</strong> または <strong>[1]〜[4]</strong> キー</p>
-            <p>日本語訳：<strong>英文をタップ</strong> または <strong>[Space]</strong> キー ／ 再読み上げ：<strong>[R]</strong> キー</p>
+            <p>日本語訳：<strong>英文をタップ</strong> / <strong>[Space]</strong> ／ 再読み上げ：<strong>[R]</strong></p>
         </div>
 
-        <div class="w-full max-w-md flex flex-col items-center gap-2.5 mb-3">
-            <button id="start-btn" type="button" class="primary-btn w-full py-4 text-xl sm:text-3xl font-extrabold rounded-full shadow-md">
+        <div class="w-full max-w-md flex flex-col items-center gap-2 mt-1 mb-3">
+            <button id="start-btn" type="button" class="primary-btn w-full py-3.5 sm:py-4 text-xl sm:text-3xl font-extrabold rounded-full shadow-md">
                 スタート (Enter)
             </button>
             <button id="sound-test-btn" type="button" class="control-btn px-5 py-2 rounded-full text-sm sm:text-base font-bold flex items-center justify-center gap-1.5 shadow-sm">
@@ -242,8 +281,13 @@
         <div id="question-area" role="button" tabindex="0" aria-label="英文エリア。タップまたはSpaceキーで日本語訳を表示"
              class="card-surface flex-grow flex flex-col items-center justify-center my-2 sm:my-3 px-4 sm:px-8 py-4 rounded-2xl shadow-sm cursor-pointer relative overflow-y-auto">
 
+            <!-- 単語番号バッジ -->
+            <div id="question-num-badge" class="absolute top-2.5 left-3 text-xs font-mono font-bold text-muted subtle-surface px-2 py-0.5 rounded-md">
+                #1001
+            </div>
+
             <!-- 英文＋再読み上げボタン -->
-            <div class="w-full flex items-center justify-center gap-2 sm:gap-3">
+            <div class="w-full flex items-center justify-center gap-2 sm:gap-3 mt-3">
                 <div id="question-en" class="text-xl sm:text-3xl md:text-4xl font-bold text-center leading-snug sm:leading-relaxed">
                     English sentence
                 </div>
@@ -278,6 +322,9 @@
                  style="background-color: var(--record-bg); border: 1.5px solid var(--record-border); color: var(--text-main);">
                 ★ NEW RECORD! TOP 3 入り ★
             </div>
+            <div id="revenge-mode-badge" class="hidden inline-block px-4 py-1 mb-2 rounded-full font-extrabold text-xs sm:text-sm tracking-wider subtle-surface text-sub">
+                🔥 復習モード（ランキング対象外）
+            </div>
             <h2 class="text-2xl sm:text-4xl font-extrabold">結果発表</h2>
             <div class="flex items-baseline justify-center gap-6 sm:gap-10 mt-2">
                 <div>
@@ -295,7 +342,7 @@
         <!-- ランキング表示エリア（結果画面） -->
         <div class="w-full card-surface rounded-2xl p-4 my-4 shadow-sm">
             <div class="flex justify-between items-center mb-2.5">
-                <h3 class="text-base sm:text-lg font-extrabold">🏆 TOP 3 ランキング</h3>
+                <h3 class="text-sm sm:text-lg font-extrabold">🏆 TOP 3 ランキング（<span id="result-ranking-scope">Section 11</span>）</h3>
                 <button id="reset-ranking-result" type="button" class="text-xs px-2.5 py-1 rounded-lg border border-gray-400 text-muted hover:opacity-80 transition-opacity">
                     リセット
                 </button>
@@ -305,10 +352,21 @@
             </div>
         </div>
 
-        <!-- リトライボタン -->
-        <button id="retry-btn" type="button" class="primary-btn w-full max-w-md py-3.5 sm:py-4 text-xl sm:text-2xl font-extrabold rounded-full shadow-md mb-6">
-            もう一度 (Enter)
-        </button>
+        <!-- アクションボタン群 -->
+        <div class="w-full max-w-md flex flex-col gap-2.5 mb-6">
+            <button id="retry-btn" type="button" class="primary-btn w-full py-3.5 sm:py-4 text-xl sm:text-2xl font-extrabold rounded-full shadow-md">
+                もう一度 (Enter)
+            </button>
+            <div class="flex gap-2.5">
+                <button id="revenge-btn" type="button" class="hidden flex-1 control-btn py-2.5 px-4 rounded-full text-sm sm:text-base font-extrabold shadow-sm"
+                        style="border-color: var(--wrong-border); color: var(--wrong-text); background-color: var(--wrong-bg);">
+                    🔥 間違えた問題だけ再挑戦
+                </button>
+                <button id="back-to-start-btn" type="button" class="flex-1 control-btn py-2.5 px-4 rounded-full text-sm sm:text-base font-bold shadow-sm">
+                    範囲を変更する
+                </button>
+            </div>
+        </div>
 
         <!-- 出題問題一覧（振り返りリスト） -->
         <section class="w-full text-left border-t-2 pt-5" style="border-color: var(--border-color);">
@@ -331,46 +389,341 @@
     </main>
 
     <script>
-        // ==================== 収録データ（全30問） ====================
-        const ALL_QUESTIONS = [
-            { en: "I will ( ) with the client about the delivery date.", ans: "negotiate", choices: ["negotiate", "navigate", "nominate", "neglect"], jp: "私が納期に関して顧客と**交渉します**。" },
-            { en: "Yesterday, I ( ) some new apps on my smartphone.", ans: "installed", choices: ["installed", "inspired", "insisted", "instructed"], jp: "昨日私はスマートフォンに新しいアプリをいくつか**インストールした**。" },
-            { en: "Loud music always ( ) me from reading.", ans: "distracts", choices: ["distracts", "attracts", "extracts", "contracts"], jp: "大音量の音楽はいつも私の気を読書から**そらす**。" },
-            { en: "We were ( ) at the surprise visit of the famous actor.", ans: "astonished", choices: ["astonished", "thrilled", "abolished", "accomplished"], jp: "私たちは有名な俳優の突然の訪問に**驚いた**。" },
-            { en: "The typhoon destroyed much of the city's ( ).", ans: "infrastructure", choices: ["infrastructure", "architecture", "agriculture", "manufacture"], jp: "その台風は市の**インフラ**の多くを破壊した。" },
-            { en: "He faced a heavy ( ) for kidnapping.", ans: "penalty", choices: ["penalty", "poverty", "property", "priority"], jp: "彼は誘拐に対して重い**刑罰**を科せられた。" },
-            { en: "Some aging patients with ( ) go missing when they are out alone.", ans: "dementia", choices: ["dementia", "depression", "dimension", "departure"], jp: "**認知症**の高齢患者の中には1人で外出すると行方不明になる人がいる。" },
-            { en: "I am really ( ) to you and your family for your hospitality.", ans: "grateful", choices: ["grateful", "graceful", "faithful", "cheerful"], jp: "私はあなたとあなたのご家族の親切なおもてなしに本当に**感謝して**います。" },
-            { en: "Tokyo spent a ( ) amount of money on moving its fish market.", ans: "tremendous", choices: ["tremendous", "brilliant", "generous", "numerous"], jp: "東京都は魚市場を移転することに**莫大な**金額を費やした。" },
-            { en: "Suddenly, heavy rain hit the town ( ) with lightning.", ans: "simultaneously", choices: ["simultaneously", "spontaneously", "continuously", "immediately"], jp: "突然、雷と**同時に**大雨が町を襲った。" },
-            { en: "The military ( ) the citizens of their liberty.", ans: "deprived", choices: ["deprived", "derived", "deserved", "deceived"], jp: "軍隊は国民から自由を**奪った**。" },
-            { en: "Teachers have a good chance to ( ) their students' thinking ability.", ans: "foster", choices: ["foster", "flourish", "flatter", "fasten"], jp: "教師は生徒の考える力を**はぐくむ**よい機会を持っている。" },
-            { en: "He made an ( ) plan to climb Mont Blanc.", ans: "elaborate", choices: ["elaborate", "elevate", "eliminate", "evaporate"], jp: "彼はモンブランに登る**入念な**計画を立てた。" },
-            { en: "All logical arguments have two ( ) and a conclusion.", ans: "premises", choices: ["premises", "privileges", "promises", "prejudices"], jp: "論理的な主張はすべて2つの**前提**と1つの結論を備えている。" },
-            { en: "He has a deep interest in ( ) European history.", ans: "medieval", choices: ["medieval", "moderate", "medical", "mutual"], jp: "彼は**中世**ヨーロッパ史に深い関心を抱いている。" },
-            { en: "He ( ) some important facts during his research.", ans: "overlooked", choices: ["overlooked", "overcame", "overtook", "overwhelmed"], jp: "彼は研究の中でいくつかの重要な事実を**見落とした**。" },
-            { en: "The best way to relieve your ( ) is to have sufficient sleep.", ans: "fatigue", choices: ["fatigue", "figure", "failure", "fortune"], jp: "**疲労**を和らげる最善の方法は十分な睡眠をとることである。" },
-            { en: "After her remark, there was an ( ) silence.", ans: "awkward", choices: ["awkward", "outward", "onward", "upward"], jp: "彼女の発言の後、**気まずい**沈黙があった。" },
-            { en: "Organic foods are produced without chemical ( ).", ans: "pesticides", choices: ["pesticides", "parasites", "perspectives", "percentages"], jp: "有機食品は化学**殺虫剤**を使わずに作られる。" },
-            { en: "The actress described her ( ) relationship with her husband.", ans: "intimate", choices: ["intimate", "inferior", "infinite", "initial"], jp: "その女優は夫との**親密な**関係について述べた。" },
-            { en: "The children were able to ( ) the new ideas from the lesson.", ans: "grasp", choices: ["grasp", "gasp", "grant", "gaze"], jp: "子供たちはその課に出てきた新しい考えを**理解す**ることができた。" },
-            { en: "The counselor taught me some ways to ( ) anxiety.", ans: "diminish", choices: ["diminish", "distinguish", "dismiss", "distribute"], jp: "カウンセラーは私に不安を**減らす**ためのいくつかの方法を教えてくれた。" },
-            { en: "Electron microscopes allow us to investigate organic ( ).", ans: "molecules", choices: ["molecules", "muscles", "miracles", "manuals"], jp: "電子顕微鏡は私たちが有機**分子**を調べるのを可能にする。" },
-            { en: "After receiving a ( ) from his teacher, he smiled back.", ans: "compliment", choices: ["compliment", "complement", "complaint", "component"], jp: "先生から**賛辞**を受けた後、彼はほほえみを返した。" },
-            { en: "Children can walk around in the ( ) end of the pool.", ans: "shallow", choices: ["shallow", "shadow", "hollow", "narrow"], jp: "子供たちはプールの**浅い**ほうの端で歩き回ることができる。" },
-            { en: "Tax was ( ) from the price.", ans: "excluded", choices: ["excluded", "included", "concluded", "excused"], jp: "税金は価格から**除外され**ていた。" },
-            { en: "I ( ) the reviews that said the movie was good.", ans: "disputed", choices: ["disputed", "distributed", "disposed", "disguised"], jp: "私はその映画がすぐれていると言っている批評に**異議を唱えた**。" },
-            { en: "The village was severely damaged by heavy rains and ( ) floods.", ans: "subsequent", choices: ["subsequent", "sufficient", "substantial", "frequent"], jp: "村は豪雨と**その後の**洪水によって大きな損害を受けた。" },
-            { en: "Using your creative ( ) might help you solve the problem.", ans: "faculties", choices: ["faculties", "facilities", "difficulties", "qualities"], jp: "創造**力**を使うことはあなたがその問題を解決する助けになるかもしれない。" },
-            { en: "A trial by ( ) is a standard practice in America.", ans: "jury", choices: ["jury", "judge", "journey", "injury"], jp: "アメリカでは**陪審**による裁判が標準的な慣習である。" }
+        // ==================== 収録データ（Section 11〜13 全300問） ====================
+        // 形式: [単語番号, 英語例文(穴埋め), 正解語(赤字), 日本語例文(**赤字**強調)]
+        const RAW_VOCAB_DATA = [
+            // ---------- Section 11 (1001 - 1100) ----------
+            [1001, "I will ( ) with the client about the delivery date.", "negotiate", "私が納期に関して顧客と**交渉します**。"],
+            [1002, "The children were able to ( ) the new ideas from the lesson.", "grasp", "子供たちはその課に出てきた新しい考えを**理解す**ることができた。"],
+            [1003, "People from many countries ( ) money to UNICEF.", "donate", "多くの国の人がユニセフにお金を**寄付する**。"],
+            [1004, "The police ( ) the suspect on charges of supplying drugs.", "arrested", "警察は麻薬を供給した罪でその容疑者を**逮捕した**。"],
+            [1005, "The glass door ( ) when the man bumped into it.", "cracked", "そのガラスのドアは男がそれにぶつかったときに**ひびが入った**。"],
+            [1006, "The child was repeatedly ( ) the smartphone screen.", "tapping", "その子供はスマートフォンの画面を繰り返し**軽くたたいて**いた。"],
+            [1007, "The Sudan was ( ) into two republics in 2011.", "split", "スーダンは2011年に2つの共和国に**分割された**。"],
+            [1008, "The weather for tomorrow is ( ) to be cloudy.", "forecasted", "明日の天気は曇りと**予想され**ている。"],
+            [1009, "Tax was ( ) from the price.", "excluded", "税金は価格から**除外され**ていた。"],
+            [1010, "He ( ) some important facts during his research.", "overlooked", "彼は研究の中でいくつかの重要な事実を**見落とした**。"],
+            [1011, "The bubble economy in Japan ( ) in the 1990s.", "burst", "日本のバブル経済は1990年代に**崩壊した**。"],
+            [1012, "The therapist has ( ) many people with disease.", "healed", "その治療士は大勢の病気にかかっている人々を**治して**きた。"],
+            [1013, "The art museum ( ) visitors from taking pictures inside the building.", "forbids", "その美術館は来館者が館内で写真を撮ることを**禁じている**。"],
+            [1014, "Yesterday, I ( ) some new apps on my smartphone.", "installed", "昨日私はスマートフォンに新しいアプリをいくつか**インストールした**。"],
+            [1015, "The counselor taught me some ways to ( ) anxiety.", "diminish", "カウンセラーは私に不安を**減らす**ためのいくつかの方法を教えてくれた。"],
+            [1016, "The doctor ( ) the case of a man who survived five operations.", "cited", "医師は5度の手術を乗り越えた男性の事例を**引き合いに出した**。"],
+            [1017, "She ( ) an old Chinese proverb in her speech.", "quoted", "彼女は演説の中で古い中国のことわざを**引用した**。"],
+            [1018, "I ( ) the reviews that said the movie was good.", "disputed", "私はその映画がすぐれていると言っている批評に**異議を唱えた**。"],
+            [1019, "The news story ( ) the problems of children using smartphones.", "highlights", "そのニュース記事は子供のスマホ使用がはらむ問題を**強調している**。"],
+            [1020, "Loud music always ( ) me from reading.", "distracts", "大音量の音楽はいつも私の気を読書から**そらす**。"],
+            [1021, "The salesperson ( ) his customers out of their money.", "cheated", "その販売員は顧客から金を**だまし取った**。"],
+            [1022, "Teachers have a good chance to ( ) their students' thinking ability.", "foster", "教師は生徒の考える力を**はぐくむ**よい機会を持っている。"],
+            [1023, "We ought to ( ) traffic rules so we have fewer accidents.", "obey", "私たちは事故を少なくするために交通規則に**従う**べきである。"],
+            [1024, "She cannot ( ) her right elbow due to her injury.", "bend", "彼女はけがのせいで右ひじを**曲げる**ことができない。"],
+            [1025, "The military ( ) the citizens of their liberty.", "deprived", "軍隊は国民から自由を**奪った**。"],
+            [1026, "The mayor ( ) our city for over ten years.", "governed", "その市長は10年以上にわたって我が市を**統治した**。"],
+            [1027, "Emma ( ) on to her e-mail account many times a day.", "logs", "エマは1日に何回もEメールのアカウントに**ログオンする**。"],
+            [1028, "During the war, the soldier ( ) messages through radio signals.", "transmitted", "戦争中、その兵士は無線信号を通じてメッセージを**伝えた**。"],
+            [1029, "The boy stopped some other boys from ( ) a girl.", "bullying", "その少年はほかの少年たちが少女を**いじめる**ことをやめさせた。"],
+            [1030, "When the doorbell rang, he ( ) from the bed and rushed to the entrance.", "leaped", "玄関のベルが鳴ったとき、彼はベッドから**跳び**下りて戸口に急いだ。"],
+            [1031, "We were ( ) at the surprise visit of the famous actor.", "astonished", "私たちは有名な俳優の突然の訪問に**驚いた**。"],
+            [1032, "Her violin performance ( ) the audience.", "thrilled", "彼女のバイオリン演奏は聴衆を**ぞくぞくさせた**。"],
+            [1033, "The patient ( ) in agreement with her doctor.", "nodded", "患者は担当の医師に同意して**うなずいた**。"],
+            [1034, "The actors ( ) to the audience after the musical was over.", "bowed", "ミュージカルが終わった後、俳優たちは観客に向かって**おじぎした**。"],
+            [1035, "The coffee brand ( ) Ethiopian beans with Brazilian ones.", "blends", "そのコーヒーブランドはエチオピア産の豆をブラジル産の豆と**混ぜ合わせる**。"],
+            [1036, "Only Lina disagreed with us, which ( ) the situation.", "complicated", "リーナだけが私たちに反対し、そのことが状況を**複雑にした**。"],
+            [1037, "She ( ) some wood into the fire.", "pitched", "彼女はいくらかの木を火の中に**投げ入れた**。"],
+            [1038, "His sadness ( ) for a long time after his mother's death.", "persisted", "母親の死後、彼の悲しみは長い間**続いた**。"],
+            [1039, "He ( ) his life to the study of insects.", "dedicates", "彼は人生を昆虫の研究に**ささげている**。"],
+            [1040, "Robert's new car is ( ) with a great music system.", "equipped", "ロバートの新しい車はすばらしい音楽装置を**備えている**。"],
+            [1041, "All logical arguments have two ( ) and a conclusion.", "premises", "論理的な主張はすべて2つの**前提**と1つの結論を備えている。"],
+            [1042, "The incorrect ( ) of data led to the wrong conclusion.", "input", "不正確なデータの**入力**が誤った結論につながった。"],
+            [1043, "The novel has the ( ) of being informative and entertaining.", "merit", "その小説には情報に富みおもしろいという**利点**がある。"],
+            [1044, "I had ( ) for my injured friend.", "sympathy", "私はけがをした友人に**同情**した。"],
+            [1045, "After receiving a ( ) from his teacher, he smiled back.", "compliment", "先生から**賛辞**を受けた後、彼はほほえみを返した。"],
+            [1046, "The typhoon destroyed much of the city's ( ).", "infrastructure", "その台風は市の**インフラ**の多くを破壊した。"],
+            [1047, "The sun's ( ) are strongest in the summer.", "rays", "太陽**光線**は夏に最も強くなる。"],
+            [1048, "Mary's poor behavior causes great ( ) for her mother.", "distress", "メアリーのよくない行動が彼女の母親にとっての大きな**苦悩**の原因である。"],
+            [1049, "I twisted one of my knee ( ) while running.", "joints", "私はランニング中に片方のひざの**関節**をひねった。"],
+            [1050, "He went on an ( ) to the South Pole.", "expedition", "彼は南極への**探検**に出発した。"],
+            [1051, "Society must protect ( ) from dangerous websites.", "adolescents", "社会は**青年**を危険なウェブサイトから守らなければならない。"],
+            [1052, "An elderly woman was sitting under the ( ) of a big tree.", "shade", "1人の老婦人が大きな木の**陰**に座っていた。"],
+            [1053, "A trial by ( ) is a standard practice in America.", "jury", "アメリカでは**陪審**による裁判が標準的な慣習である。"],
+            [1054, "The country's people have a strong work ( ).", "ethic", "その国の人々は強い労働**倫理**を持っている。"],
+            [1055, "He faced a heavy ( ) for kidnapping.", "penalty", "彼は誘拐に対して重い**刑罰**を科せられた。"],
+            [1056, "Using your creative ( ) might help you solve the problem.", "faculties", "創造**力**を使うことはあなたがその問題を解決する助けになるかもしれない。"],
+            [1057, "The new housing ( ) is only made possible by government action.", "scheme", "新しい住宅供給**計画**は政府の働きかけがあって初めて可能となる。"],
+            [1058, "The child receives balanced ( ) from a variety of foods.", "nutrition", "その子供は種々の食べ物からバランスのいい**栄養**をとっている。"],
+            [1059, "Cars release various gases and ( ) into the air.", "particles", "車は空気中にさまざまなガスや**粒子**を放出する。"],
+            [1060, "Electron microscopes allow us to investigate organic ( ).", "molecules", "電子顕微鏡は私たちが有機**分子**を調べるのを可能にする。"],
+            [1061, "People say that her ( ) is Japanese.", "nationality", "彼女の**国籍**は日本だと言われている。"],
+            [1062, "An opinion ( ) asks people about their political preferences.", "poll", "**世論調査**は人々に政治的志向について尋ねる。"],
+            [1063, "He started a medical ( ) after working at a university hospital.", "clinic", "彼は大学病院で働いた後、内科**診療所**を始めた。"],
+            [1064, "Some aging patients with ( ) go missing when they are out alone.", "dementia", "**認知症**の高齢患者の中には1人で外出すると行方不明になる人がいる。"],
+            [1065, "The best way to relieve your ( ) is to have sufficient sleep.", "fatigue", "**疲労**を和らげる最善の方法は十分な睡眠をとることである。"],
+            [1066, "He is faced with the ( ) of whether to quit his job.", "dilemma", "彼は仕事を辞めるかどうかという**ジレンマ**に直面している。"],
+            [1067, "He joined the ( ) of people waiting for the bus.", "queue", "彼はバスを待つ人々の**列**に加わった。"],
+            [1068, "He drove through many ( ) on the mountain roads.", "curves", "彼は山道のたくさんの**カーブ**を車で通り抜けた。"],
+            [1069, "He wrote a ( ) based on his years living abroad.", "narrative", "彼は自分の外国生活を基にした**物語**を書いた。"],
+            [1070, "Even a ( ) left on a glass may cause a complaint from a customer.", "fingerprint", "グラスに残っている**指紋**でさえも客からの苦情を招くことがある。"],
+            [1071, "Please refer to the attached ( ) for the details.", "file", "詳細については添付の**ファイル**を参照してください。"],
+            [1072, "He is planning to explore the Alaskan ( ).", "wilderness", "彼はアラスカの**荒野**を探検することを計画している。"],
+            [1073, "Organic foods are produced without chemical ( ).", "pesticides", "有機食品は化学**殺虫剤**を使わずに作られる。"],
+            [1074, "She got into a ( ) when she couldn't find her credit card.", "panic", "彼女はクレジットカードが見つからなかったとき**パニック**に陥った。"],
+            [1075, "Using organic cotton as ( ) for clothes has become widespread.", "fabric", "洋服の**生地**としてオーガニックコットンを使うことが広まってきている。"],
+            [1076, "The unique feature of this movie is its fusion of reality and ( ).", "fantasy", "この映画の独自の特徴は現実と**空想**の融合である。"],
+            [1077, "I took a great ( ) to my piano teacher.", "fancy", "私はピアノの先生をとても**好きに**なった。"],
+            [1078, "Most children are taught the ( ) of honesty from old stories.", "virtue", "たいていの子供は昔話から正直という**美徳**を教わる。"],
+            [1079, "I am really ( ) to you and your family for your hospitality.", "grateful", "私はあなたとあなたのご家族の親切なおもてなしに本当に**感謝して**います。"],
+            [1080, "The conclusion he drew from the evidence was ( ).", "valid", "彼がその証拠から導いた結論は**妥当で**あった。"],
+            [1081, "He made an ( ) plan to climb Mont Blanc.", "elaborate", "彼はモンブランに登る**入念な**計画を立てた。"],
+            [1082, "The doctor recommended that my father take ( ) exercise every day.", "moderate", "医師は私の父に毎日**適度な**運動をするように勧めた。"],
+            [1083, "All the audience was touched by the ( ) performance of the actor.", "dynamic", "観客は皆その役者の**精力的な**演技に感動した。"],
+            [1084, "He was a ( ) fighter who challenged hundreds of enemies by himself.", "brave", "彼は1人で何百人もの敵兵に挑んだ**勇敢な**兵士であった。"],
+            [1085, "She is such a ( ) violinist that she can play any type of music.", "brilliant", "彼女はとても**すばらしい**バイオリン奏者でどんな種類の音楽も演奏することができる。"],
+            [1086, "Tokyo spent a ( ) amount of money on moving its fish market.", "tremendous", "東京都は魚市場を移転することに**莫大な**金額を費やした。"],
+            [1087, "The student gave an ( ) report on the subject.", "oral", "その生徒はその課題について**口頭での**報告をした。"],
+            [1088, "The court found her ( ) and she was released.", "innocent", "裁判所が彼女を**無罪だと**判定し、彼女は釈放された。"],
+            [1089, "The village was severely damaged by heavy rains and ( ) floods.", "subsequent", "村は豪雨と**その後の**洪水によって大きな損害を受けた。"],
+            [1090, "Children can walk around in the ( ) end of the pool.", "shallow", "子供たちはプールの**浅い**ほうの端で歩き回ることができる。"],
+            [1091, "Many young people are ( ) to politics and the economy.", "indifferent", "多くの若者は政治や経済に**無関心で**ある。"],
+            [1092, "I think this wine is ( ) to that wine in flavor.", "inferior", "このワインはあのワインより風味が**劣っている**と私は思う。"],
+            [1093, "After her remark, there was an ( ) silence.", "awkward", "彼女の発言の後、**気まずい**沈黙があった。"],
+            [1094, "A survey shows that 30 percent of men are ( ).", "obese", "ある調査は男性の30パーセントが**肥満で**あることを示している。"],
+            [1095, "( ) women are advised not to take any medicine.", "Pregnant", "**妊娠して**いる女性はいかなる薬も服用しないように勧められる。"],
+            [1096, "The actress described her ( ) relationship with her husband.", "intimate", "その女優は夫との**親密な**関係について述べた。"],
+            [1097, "He has a deep interest in ( ) European history.", "medieval", "彼は**中世**ヨーロッパ史に深い関心を抱いている。"],
+            [1098, "Buddhists in Osaka paid a large sum to maintain their ( ) temple.", "sacred", "大阪の仏教徒たちは自分たちの**神聖な**寺を維持するために大金を払った。"],
+            [1099, "Suddenly, heavy rain hit the town ( ) with lightning.", "simultaneously", "突然、雷と**同時に**大雨が町を襲った。"],
+            [1100, "A lot of soccer fans watched the Brazil ( ) Italy game on TV.", "versus", "多くのサッカーファンがブラジル**対**イタリアの試合をテレビで見た。"],
+
+            // ---------- Section 12 (1101 - 1200) ----------
+            [1101, "In case of emergency, please ( ) calmly to the nearest exit.", "proceed", "緊急の場合、落ち着いて最寄りの出口にお**進み**ください。"],
+            [1102, "This event is helpful for ( ) new students to our university.", "orienting", "このイベントは新入生を我が大学に**慣れさせる**のに役立つ。"],
+            [1103, "He ( ) the Internet constantly, collecting information about political scandals.", "surfs", "彼は絶えずネットのサイトを**見て回り**、政治的スキャンダルに関する情報を集めている。"],
+            [1104, "This device is designed to ( ) out dirt from the water.", "filter", "この装置は水からごみを**取り除く**ように作られている。"],
+            [1105, "She ( ) the sheets of paper together with string.", "bound", "彼女はひもでそれらの紙をひとまとめに**縛った**。"],
+            [1106, "If the criminals' demands are not accepted, they may ( ) to force.", "resort", "犯人たちの要求が受け入れられなければ、彼らは武力に**訴える**かもしれない。"],
+            [1107, "The student ( ) his knowledge by taking extra lessons online.", "reinforced", "その生徒はオンラインでの追加レッスンを受けることで知識を**強化した**。"],
+            [1108, "The couple ( ) $20,000 to buy a new car.", "accumulated", "その夫婦は新車を購入するために20,000ドルを**貯めた**。"],
+            [1109, "If you work hard, I ( ) you can complete this task in a month.", "bet", "懸命に働けば、**きっと**君は1か月でこの仕事を完了できるよ。"],
+            [1110, "Vegans ( ) avoiding all food of animal origin.", "advocate", "完全菜食主義者は動物由来のすべての食べ物を避けることを**主張する**。"],
+            [1111, "At our university, women ( ) the majority of the psychology majors.", "constitute", "私たちの大学では、女性が心理学専攻学生の大多数を**構成する**。"],
+            [1112, "She ( ) the task of preparing all the necessary materials.", "undertook", "彼女は必要な資料をすべてそろえるという仕事を**引き受けた**。"],
+            [1113, "Scared by the noise, she ( ) her father's arm tightly.", "gripped", "物音におびえて、彼女は父親の腕をしっかりと**握った**。"],
+            [1114, "My boss ( ) my opinion as nonsense.", "dismissed", "上司は私の意見をばかげたものとして**退けた**。"],
+            [1115, "Many of my memories of my trip to Italy ten years ago have ( ).", "faded", "10年前に行ったイタリア旅行の思い出の多くは**薄れてしまった**。"],
+            [1116, "You cannot ( ) your true feelings when you speak.", "conceal", "人は話すとき自分の真情を**隠す**ことができない。"],
+            [1117, "You should ( ) your food well when you eat.", "chew", "食事するときは食べ物をよく**かむ**べきだ。"],
+            [1118, "She ( ) a pill with a glass of water.", "swallowed", "彼女はコップ1杯の水で錠剤を**飲み込んだ**。"],
+            [1119, "Houses in Hokkaido are ( ) to prevent cold winds and snow from getting in.", "sealed", "北海道の家は冷たい風や雪が入り込むのを防ぐように**密閉されている**。"],
+            [1120, "Between 1880 and 1914, nearly three million Italians ( ) to the U.S.", "migrated", "1880年から1914年にかけて300万人近くのイタリア人がアメリカに**移住した**。"],
+            [1121, "The food company ( ) the quality of its products.", "exaggerated", "その食品会社は自社製品の品質を**誇張した**。"],
+            [1122, "She ( ) me of having spread rumors about her father.", "accused", "彼女は自分の父親に関するうわさを広めたことで私を**非難した**。"],
+            [1123, "During the show, the magician ( ) from sight on the stage.", "vanished", "ショーの途中、手品師は舞台上で視界から**消えた**。"],
+            [1124, "He ( ) the floors of his apartment once a week.", "polishes", "彼は週に1度自宅マンションの床を**磨く**。"],
+            [1125, "She ( ) her hands with a hand towel.", "wiped", "彼女は手拭きタオルで手を**拭いた**。"],
+            [1126, "It is my job to ( ) the path in front of the house every day.", "sweep", "毎日家の前の通路を**掃く**のが私の仕事だ。"],
+            [1127, "The salesperson ( ) the customer into buying an expensive product.", "misled", "その販売員は客を**欺いて**高価な製品を買わせた。"],
+            [1128, "He feels the London Eye ( ) the view of London.", "spoils", "彼はロンドンアイがロンドンの景色を**台無しにしている**と感じている。"],
+            [1129, "His sudden illness ( ) the financial problems of his company.", "compounded", "彼の突然の病気は彼の会社の財務問題を**悪化させた**。"],
+            [1130, "If the bomb had ( ), many people would have suffered injuries.", "exploded", "もし爆弾が**爆発していた**ら、多くの人がけがをしていただろう。"],
+            [1131, "The man was ( ) by the inappropriate remark from the politician.", "disgusted", "その男性は政治家の不適切な発言に**むかついた**。"],
+            [1132, "If mass transit isn't available, people will ( ) with cars.", "commute", "大量輸送機関が利用できないと、人々は車で**通勤する**だろう。"],
+            [1133, "The Smiths like to ( ) their house with paintings.", "decorate", "スミス夫妻は自分たちの家を絵画で**飾る**のを好む。"],
+            [1134, "We have decided to ( ) the meeting until Wednesday.", "postpone", "私たちは水曜日まで会議を**延期する**ことに決めた。"],
+            [1135, "The small village ( ) to exist after the last resident moved away.", "ceased", "その小さな村は最後の住民が退去した後**なくなった**。"],
+            [1136, "The salesperson ( ) with the buyer on the price.", "compromised", "その販売員は価格面で買い手と**妥協した**。"],
+            [1137, "The voters were sensible enough to ( ) him a member of the Diet.", "elect", "有権者は賢明にも彼を国会議員に**選んだ**。"],
+            [1138, "A juicer is used to ( ) juice from fruit and vegetables.", "extract", "ジューサーは果物や野菜から汁を**搾り出す**のに使われる。"],
+            [1139, "She ( ) her musical talent from her father.", "inherited", "彼女は父親から音楽的才能を**受け継いだ**。"],
+            [1140, "This is a good place to ( ) young children.", "rear", "ここは幼い子供を**育てる**のによい所である。"],
+            [1141, "She has great ( ) with people in need.", "empathy", "彼女は困窮している人々に大いに**感情移入**する。"],
+            [1142, "In face-to-face negotiations, we give off and receive nonverbal ( ).", "cues", "面と向かっての交渉では、私たちは非言語的**合図**を出したり受けたりする。"],
+            [1143, "I work for a global ( ) selling cosmetics around the world.", "enterprise", "私は世界中で化粧品を販売している世界的**企業**に勤めている。"],
+            [1144, "The ( ) of this product has decreased due to the factory closure.", "output", "この製品の**生産高**は工場の閉鎖が原因で減少した。"],
+            [1145, "In 1894, ( ) passed a law making Labor Day a federal holiday.", "Congress", "1894年、**米国議会**は「労働者の日」を連邦の祝日にする法律を通過させた。"],
+            [1146, "Animal species have been breeding with one another for many ( ).", "millennia", "動物種は何**千年**もの間、互いに交わり繁殖してきた。"],
+            [1147, "Environmental destruction threatens the future of ( ).", "mankind", "環境破壊は**人類**の未来を脅かす。"],
+            [1148, "( ) pray in mosques on Friday, their holy day of the week.", "Muslims", "**イスラム教徒**は、彼らの聖なる曜日である金曜日にモスクで祈る。"],
+            [1149, "The property is part of my late mother's ( ).", "estate", "その不動産は私の亡き母の**財産**の一部である。"],
+            [1150, "The ( ) was one of the weapons used in the Vietnam War.", "landmine", "**地雷**はベトナム戦争で使われた武器の一種だった。"],
+            [1151, "They are expected to do their job with extra ( ).", "caution", "彼らは特別に**用心して**自分たちの仕事をすることが求められる。"],
+            [1152, "There has been ( ) over revisions to the constitution.", "controversy", "憲法の改正に関する**論争**が続いてきている。"],
+            [1153, "The ( ) of the class is that we will run a café at the school festival.", "consensus", "クラスの**総意**は私たちが文化祭でカフェを運営することである。"],
+            [1154, "The shop sells local farm products at ( ) prices.", "retail", "その店は地元の農産物を**小売**価格で販売する。"],
+            [1155, "Brown rice is rich in dietary ( ) and vitamin B.", "fiber", "玄米は食物**繊維**とビタミンBが豊富である。"],
+            [1156, "Tea is sometimes combined with the ( ) of various flowers.", "scent", "茶はさまざまな花の**香り**と組み合わされることがある。"],
+            [1157, "Some religions prohibited people from drinking alcoholic ( ).", "beverages", "人々にアルコール**飲料**を飲むことを禁じていた宗教もある。"],
+            [1158, "He takes many ( ) every day.", "supplements", "彼は毎日多くの**サプリメント**を服用する。"],
+            [1159, "There is a close link between obesity and ( ).", "diabetes", "肥満と**糖尿病**との間には密接な関連がある。"],
+            [1160, "About one-third of the population in Canada lives in the ( ) of Ontario.", "province", "カナダの人口の約3分の1はオンタリオ**州**に住んでいる。"],
+            [1161, "Coral ( ) provide us with rich fishing resources.", "reefs", "サンゴ**礁**は私たちに豊かな漁業資源を提供する。"],
+            [1162, "Soil full of ( ) can help plants grow strong.", "microbes", "**微生物**をたくさん含む土壌は植物が丈夫に育つのを助ける。"],
+            [1163, "Drinking in ( ) will weaken your immune system.", "excess", "**過度**の飲酒は体の免疫系を弱めることになる。"],
+            [1164, "I visited a wonderful ( ) of modern art in New York.", "gallery", "私はニューヨークですばらしい現代**美術館**を訪れた。"],
+            [1165, "He worked for ( ), not for the sake of his family.", "fame", "彼は家族のためではなく、**名声**のために働いた。"],
+            [1166, "Be sure to submit your report before the ( ).", "deadline", "必ず**締め切り**前に報告書を提出するように。"],
+            [1167, "As an ( ), he studied English grammar.", "undergraduate", "**学部学生**のとき彼は英文法を研究した。"],
+            [1168, "Even before Lincoln, some politicians had tried to abolish ( ).", "slavery", "リンカーン以前にも、中には**奴隷制度**を廃止することを試みた政治家もいた。"],
+            [1169, "Many types of animals hunt ( ) for food.", "prey", "たくさんの種類の動物が食べるために**獲物**を狩る。"],
+            [1170, "My parents had me clean up the ( ) in the living room.", "mess", "私の両親は私に居間の**散らかった物**を片づけさせた。"],
+            [1171, "Our country has not recovered from the economic ( ) yet.", "recession", "我が国は経済**不況**からまだ回復していない。"],
+            [1172, "The military were forced to make a ( ) from the enemy.", "retreat", "軍隊は敵陣から**退却する**ことを余儀なくされた。"],
+            [1173, "Every time she returns home, she visits her grandmother's ( ).", "grave", "故郷に戻るたびに彼女は祖母の**墓**にお参りする。"],
+            [1174, "She writes a newspaper ( ) once a week.", "column", "彼女は週に1回新聞の**コラム**を書いている。"],
+            [1175, "They had lunch on the balcony, with a view of the mountain ( ).", "scenery", "彼らは山の**景色**の展望がきくバルコニーで昼食をとった。"],
+            [1176, "The ( ) of this detective novel is too complicated to understand.", "plot", "この探偵小説の**筋**は複雑すぎて理解できない。"],
+            [1177, "You can see Michelangelo's famous ( ) in St. Peter's in Vatican City.", "sculpture", "バチカン市国のサンピエトロ大聖堂ではミケランジェロの有名な**彫刻**を見ることができる。"],
+            [1178, "Some think that it is more convenient to read novels on a ( ).", "tablet", "**タブレット**で小説を読むほうが便利だと考える人がいる。"],
+            [1179, "We had trouble walking through a ( ) crowd of people.", "dense", "私たちは**密集した**人混みの中を通り抜けるのに苦労した。"],
+            [1180, "The zoo has an exhibition of rare and ( ) animals.", "exotic", "その動物園は珍しい**外来の**動物を公開している。"],
+            [1181, "It is not certain that ( ) rain is caused by air pollution.", "acid", "**酸性**雨が大気汚染によって引き起こされるのかははっきりしない。"],
+            [1182, "He had the ( ) experience of fighting in the war.", "bitter", "彼は戦争で戦うという**つらい**経験をした。"],
+            [1183, "She made the ( ) decision of consulting her lawyer.", "sensible", "彼女は弁護士に相談するという**賢明な**決断をした。"],
+            [1184, "He married a woman of a ( ) family.", "noble", "彼は**高貴な**家系の女性と結婚した。"],
+            [1185, "I have a ( ) memory of my conversation with her on the phone.", "vague", "私は彼女と電話で話をしたという**漠然とした**記憶がある。"],
+            [1186, "She drove on a road that is ( ) to the main road.", "parallel", "彼女は本街道と**並行している**道路を車で走った。"],
+            [1187, "The goal of this exercise is to relax ( ) muscles and reduce stress.", "tense", "この運動の目的は**緊張した**筋肉をほぐし、ストレスを減らすことである。"],
+            [1188, "She placed the ladder in a ( ) position.", "vertical", "彼女ははしごを**垂直の**位置に置いた。"],
+            [1189, "Pumpkins are vegetables ( ) to Central America.", "indigenous", "カボチャは中央アメリカ**原産の**野菜である。"],
+            [1190, "( ) art varies across the regions of Australia.", "Aboriginal", "**アボリジニの**芸術はオーストラリア国内の地域によりさまざまである。"],
+            [1191, "( ) discounts have become common in the fashion industry.", "Seasonal", "**季節**割引はファッション業界では一般的になっている。"],
+            [1192, "Thanks to his ( ) talents, he succeeded as an entertainer.", "abundant", "**豊かな**才能のおかげで、彼は芸能人として成功した。"],
+            [1193, "Those who drive ( ) cars get the privilege of free parking here.", "hybrid", "**ハイブリッド**車を運転する人はここで無料駐車の特権を得る。"],
+            [1194, "He asked the teacher a question ( ) to the topic.", "irrelevant", "彼は先生にその話題に**無関係の**質問をした。"],
+            [1195, "The reporter asked him a ( ) question at the press conference.", "ridiculous", "その記者は記者会見で彼に**ばかげた**質問をした。"],
+            [1196, "The queen in that ( ) tale was so cruel to Snow White.", "fairy", "その**おとぎ**話に出てくる女王は白雪姫にひどく冷酷だった。"],
+            [1197, "( ) information travels throughout the nervous system.", "Sensory", "**感覚の**情報は神経系のすみずみまで伝わる。"],
+            [1198, "Healthy life habits can reduce the risk of ( ) diseases.", "chronic", "健康的な生活習慣は、**慢性**疾患の危険性を減らす可能性がある。"],
+            [1199, "People often act on the basis of their ( ) will.", "voluntary", "人々はよく自らの**自発的**意志に基づいて行動する。"],
+            [1200, "She is ( ) to be very optimistic about her future.", "inclined", "彼女は自分の将来についてとても楽観的な**傾向がある**。"],
+
+            // ---------- Section 13 (1201 - 1300) ----------
+            [1201, "I ( ) that her hometown is London from her words.", "inferred", "私は彼女の言葉から彼女の故郷がロンドンであると**推測した**。"],
+            [1202, "He is highly ( ) as a genius in mathematics.", "esteemed", "彼は数学の天才として大いに**尊敬され**ている。"],
+            [1203, "We must find an effective way to ( ) this task.", "tackle", "私たちはこの任務に**取り組む**ための効果的な方法を見つけなければならない。"],
+            [1204, "The company ( ) into an unknown territory.", "ventured", "その会社は**危険を冒して**未知の分野に**乗り出した**。"],
+            [1205, "The new goal of the government is to ( ) economic growth.", "accelerate", "政府の新しい目標は経済成長を**加速させる**ことである。"],
+            [1206, "I am ( ) to hearing criticism from the media.", "accustomed", "私はマスコミからの批判を聞くのに**慣れている**。"],
+            [1207, "His jokes and funny stories ( ) us.", "amused", "彼の冗談や滑稽な話は私たちを**おもしろがらせた**。"],
+            [1208, "Renaissance art ( ) in Italy between the 14th and 16th century.", "flourished", "ルネサンス芸術は14世紀から16世紀にかけてイタリアで**繁栄した**。"],
+            [1209, "The local economy is ( ) after the new factory was built.", "thriving", "新しい工場が建設された後、地元の経済は**繁栄し**ている。"],
+            [1210, "She ( ) her talents by painting and writing poems.", "nurtured", "彼女は絵を描いたり詩を書いたりして自分の才能を**はぐくんだ**。"],
+            [1211, "To download the file, you need to ( ) on the filename on the screen.", "click", "ファイルをダウンロードするには、画面上のファイル名を**クリックする**必要がある。"],
+            [1212, "The earth is ( ) around on its axis.", "spinning", "地球は地軸を中心に**回転し**ている。"],
+            [1213, "She ( ) suitable articles from the newspaper for future use.", "clips", "彼女は将来使うために新聞から適当な記事を**切り抜く**。"],
+            [1214, "I saw people ( ) big bags at the airport.", "dragging", "私は空港で人々が大きなバッグを**引きずっている**のを見た。"],
+            [1215, "His repeated mistakes forced us to ( ) doubt on his ability.", "cast", "彼の度重なる失敗のせいで、私たちは彼の能力に疑問を**投げかけ**ざるを得なかった。"],
+            [1216, "There is litter ( ) on the beach.", "scattered", "海岸にごみが**まき散らさ**れている。"],
+            [1217, "Manufacturers may be ( ) to ignore the consumers' complaints.", "tempted", "製造業者は消費者の苦情を無視**したくなる**こともある。"],
+            [1218, "She ( ) 20,000 yen from the ATM at a convenience store.", "withdrew", "彼女はコンビニのATMから20,000円を**引き出した**。"],
+            [1219, "I noticed that he was trying hard not to ( ) during class.", "yawn", "私は彼が授業中必死に**あくびをし**ないようにしているのに気づいた。"],
+            [1220, "He has a habit of ( ) whenever he gives a speech.", "blinking", "彼は演説をするときはいつも**まばたきをする**癖がある。"],
+            [1221, "The woman decided to ( ) her hair brown.", "dye", "その女性は髪を茶色に**染める**ことにした。"],
+            [1222, "She accidentally ( ) red wine on her white dress.", "spilled", "彼女は誤って自分の白いドレスに赤ワインを**こぼした**。"],
+            [1223, "Jason's loud voice ( ) her.", "irritates", "ジェイソンの大声は彼女を**いらいらさせる**。"],
+            [1224, "He ( ) me by suggesting that I cheated in the exam.", "insulted", "彼は私が試験でカンニングをしたとほのめかして私を**侮辱した**。"],
+            [1225, "The police ( ) laws which the government has made.", "enforce", "警察は政府が作った法律を**実施する**。"],
+            [1226, "Three men ( ) a woman of her wallet on a crowded train.", "robbed", "3人の男が混雑した電車の中で女性から財布を**奪った**。"],
+            [1227, "She forgot to ( ) water from the bathtub.", "drain", "彼女は浴槽から水を**流す**のを忘れた。"],
+            [1228, "The athlete has been ( ) for not following the rules.", "suspended", "その運動選手は規則を守らなかったために**出場停止になっている**。"],
+            [1229, "The sailboat slowly ( ) in the sea.", "drifted", "帆船はゆっくりと海の上を**漂った**。"],
+            [1230, "Please ( ) me for having kept you waiting for such a long time.", "forgive", "こんなにも長い間あなたをお待たせしたことを**許して**ください。"],
+            [1231, "I need to ( ) my essay draft by next Monday.", "revise", "私は次の月曜日までに小論文の草稿を**修正する**必要がある。"],
+            [1232, "Some colleges spend a lot of money to ( ) talented students.", "recruit", "才能のある学生を**募る**ために多額の金を使う大学もある。"],
+            [1233, "While playing tennis, I ( ) my ankle.", "twisted", "テニスをしていて、私は足首を**ひねった**。"],
+            [1234, "Every morning, commuters in Tokyo are ( ) on trains.", "crushed", "毎朝、東京の通勤者は列車の中で**押しつぶされる**。"],
+            [1235, "She ( ) a note onto the bulletin board.", "pinned", "彼女は掲示板にメモを**ピンで留めた**。"],
+            [1236, "The magazine ( ) the actor's secret.", "uncovered", "雑誌はその俳優の秘密を**暴いた**。"],
+            [1237, "I do not think my company is fully ( ) its human resources.", "exploiting", "私は会社が人的資源を十分に**活用している**とは思わない。"],
+            [1238, "Japan ( ) its recycling policy in 1991.", "implemented", "日本は1991年にそのリサイクル政策を**実施した**。"],
+            [1239, "The students ( ) the ideas from their teacher with their own.", "integrated", "生徒たちは教師からのアイディアと自分たちのアイディアを**統合した**。"],
+            [1240, "Many words have been ( ) into English from Latin and French.", "incorporated", "多くの語がラテン語やフランス語から英語に**取り入れられてきた**。"],
+            [1241, "The reporter was told to write a ( ) of the new mayor.", "profile", "記者は新市長の**人物紹介**を書くように言われた。"],
+            [1242, "People tend to have a bigger ( ) when they feel a lot of stress.", "appetite", "大きなストレスを感じると、人は**食欲**が増す傾向にある。"],
+            [1243, "She could not resist the ( ) to eat ice cream.", "impulse", "彼女はアイスクリームを食べたいという**衝動**に抵抗できなかった。"],
+            [1244, "The director insisted that the actors memorize the ( ).", "script", "監督は俳優たちが**台本**を暗記することを要求した。"],
+            [1245, "They celebrated their fifth wedding ( ) last Sunday.", "anniversary", "彼らはこの前の日曜日に結婚5**周年**を祝った。"],
+            [1246, "She started to receive her retirement ( ) at the age of 65.", "pension", "彼女は65歳で退職者**年金**を受け取り始めた。"],
+            [1247, "Her ( ) is sweet and calm, so everyone likes her.", "temper", "彼女の**気性**は優しくて穏やかなので、だれもが彼女のことを好きである。"],
+            [1248, "The frontal ( ) is the most recently evolved part of the brain.", "cortex", "前頭**皮質**は脳の中で最も遅くに進化した部分である。"],
+            [1249, "Inborn heart defects are associated with many genetic ( ).", "syndromes", "生まれつきの心臓欠陥は多くの遺伝的**症候群**と関連づけられる。"],
+            [1250, "The guide took me through the ( ) of the castle.", "chambers", "ガイドは私を連れて城の**部屋**を案内した。"],
+            [1251, "Free markets may be replaced with publicly owned ( ) someday.", "utilities", "自由市場はいつか公営**公共事業**に取って代わられるかもしれない。"],
+            [1252, "He raises ( ) and pigs at the foot of the mountain.", "cattle", "彼はその山のふもとで**牛**と豚を飼育している。"],
+            [1253, "A large ( ) of elephants have moved into the fields.", "herd", "ゾウの大きな**群れ**が野原に移動した。"],
+            [1254, "The patient is only allowed to drink ( ) today.", "fluids", "その患者は今日は**水分**をとることだけが許可されている。"],
+            [1255, "It is a great ( ) that you have to leave so quickly.", "pity", "あなたがこんなにも早く出発しなければならないとはとても**残念**です。"],
+            [1256, "He became a Christian ( ) and a professor at Cambridge University.", "priest", "彼はキリスト教の**聖職者**になり、ケンブリッジ大学の教授になった。"],
+            [1257, "She is just a casual ( ).", "acquaintance", "彼女はただのちょっとした**知り合い**だ。"],
+            [1258, "Much of what we pass on to our ( ) is cultural.", "offspring", "私たちが**子孫**に渡すものの多くは文化的なものである。"],
+            [1259, "People in the past suffered from ( ) due to crop failure.", "famine", "昔の人々は穀物の不作のせいで**飢饉**に苦しんだ。"],
+            [1260, "( ) in the Amazon has accelerated recently.", "Deforestation", "アマゾンでの**森林伐採**は最近加速してきている。"],
+            [1261, "The criminal was charged with burglary and taken to ( ).", "jail", "犯人は住居侵入罪で告発され、**刑務所**に送られた。"],
+            [1262, "Coffee is one of the most valuable ( ) in the world.", "commodities", "コーヒーは世界で最も貴重な**商品**の1つである。"],
+            [1263, "Many school textbooks are appearing in digital ( ) these days.", "format", "今日では多くの学校の教科書がデジタル**形式**で出てきている。"],
+            [1264, "The author is a ( ) of the Nobel Prize in Literature.", "recipient", "その作家はノーベル文学賞の**受賞者**である。"],
+            [1265, "Factory workers should hold regular fire ( ).", "drills", "工場労働者は定期的な消防**訓練**を行うべきである。"],
+            [1266, "We were shocked at Maria's ( ) to use a knife and fork properly.", "inability", "私たちはマリアがナイフとフォークを正しく使うことが**できないこと**にショックを受けた。"],
+            [1267, "The Czech ( ) and the Slovak ( ) are now two independent nations.", "Republic", "チェコ**共和国**とスロバキア**共和国**は今では2つの独立した国家である。"],
+            [1268, "In the Vietnam War, some photographers joined the soldiers who went into ( ).", "combat", "ベトナム戦争では、**戦闘**に入った兵士たちに従軍したカメラマンがいた。"],
+            [1269, "They are cleaning up the ( ) of the collapsed building.", "debris", "彼らは倒壊したビルの**残骸**を片づけている。"],
+            [1270, "The school has to get rid of the ( ) in the swimming pool.", "bugs", "学校はプールの**病原菌**を駆除しなければならない。"],
+            [1271, "Only a small ( ) of the universe is visible to observers on earth.", "fraction", "宇宙のほんの**一部分**だけが地球上の観察者に見えている。"],
+            [1272, "It is said that one's home is an ( ) of one's personality.", "index", "人の家はその人の個性の**指標**であると言われている。"],
+            [1273, "Scientists often rely on ( ) for research ideas.", "intuition", "科学者はしばしば研究の着想を得るのに**直観**に頼る。"],
+            [1274, "Her ( ) for studying English is to watch American movies.", "motive", "彼女が英語を勉強する**動機**はアメリカ映画を見ることである。"],
+            [1275, "He is now old enough to get married without his parents' ( ).", "consent", "今や彼は両親の**同意**なしで結婚することができる年齢である。"],
+            [1276, "The company has a complex ( ) of managers.", "hierarchy", "その会社には管理職の複雑な**階層**がある。"],
+            [1277, "The stone ( ) honors the people who died in the war.", "monument", "その石**碑**は戦争で亡くなった人々に敬意を表している。"],
+            [1278, "The trading company has $500 million in ( ).", "assets", "その商社は**資産**が5億ドルある。"],
+            [1279, "The company employs people living nearby and pays them ( ) wages.", "decent", "その会社は近くに住む人々を雇い、彼らに**まずまずの**賃金を払っている。"],
+            [1280, "The president felt lucky to have such a ( ) secretary.", "competent", "社長はこれほど**有能な**秘書がいることを幸運だと思っていた。"],
+            [1281, "There is no ( ) answer to the philosophical question.", "straightforward", "その哲学的な問いに対する**単純な**答えはない。"],
+            [1282, "The company is famous for its high quality ( ) products.", "cosmetic", "その会社は高品質な**化粧**品で有名である。"],
+            [1283, "The mother treats her baby with ( ) care.", "delicate", "母親は赤ん坊を**繊細な**注意を払って扱う。"],
+            [1284, "The ( ) walls are made of natural materials.", "interior", "**室内の**壁は自然素材でできている。"],
+            [1285, "He fixed the split document with ( ) tape.", "transparent", "彼は**透明な**テープで裂けた書類を修復した。"],
+            [1286, "There is an ( ) quality to letters written with a brush.", "aesthetic", "筆で書かれた文字には**美的な**資質がある。"],
+            [1287, "His behavior was a ( ) attempt to offend her.", "deliberate", "彼の行動は彼女の気分を害そうとする**意図的な**試みであった。"],
+            [1288, "Japan has been going through big ( ) changes over the past century.", "demographic", "日本は過去1世紀の間に大きな**人口統計学的**変化を経験してきている。"],
+            [1289, "People may have cooked food in hot water in ( ) times.", "prehistoric", "**有史以前**、人々は熱湯で食べ物を料理していたかもしれない。"],
+            [1290, "The brain loses some of its ( ) language capabilities when it ages.", "innate", "脳は老化すると、その**生まれながらの**言語能力の一部を失う。"],
+            [1291, "Some foreign visitors are drawn to Florida by its ( ) winter climate.", "mild", "外国人観光客の中にはその**穏やかな**冬の気候にひかれてフロリダに来る者もいる。"],
+            [1292, "( ) chemicals must not be poured down the drain.", "Toxic", "**有毒な**化学薬品は排水溝に流してはならない。"],
+            [1293, "I was ( ) of not having been able to answer such an easy question.", "ashamed", "私はそんな易しい質問に答えることができなかったことを**恥ずかしく思っ**た。"],
+            [1294, "People say that good fortune comes to those ( ) people who expect it the least.", "humble", "幸運はそれを一番期待していない**謙虚な**人に訪れると言われる。"],
+            [1295, "Some diseases are ( ) to women.", "peculiar", "女性に**特有の**病気がある。"],
+            [1296, "Every cyclist faces ( ) hills, strong headwinds and fatigue.", "steep", "どのサイクリストも**急な**坂、強い向かい風、そして疲労に立ち向かう。"],
+            [1297, "The couple often has a quarrel over ( ) matters.", "trivial", "その夫婦は**取るに足りない**ことでよくけんかをする。"],
+            [1298, "The view of the city from Tokyo Skytree is ( ).", "magnificent", "東京スカイツリーからの町の眺めは**壮大**である。"],
+            [1299, "A ( ) router receives and sends signals.", "wireless", "**無線**ルーターは信号を送受信する。"],
+            [1300, "The success of our ( ) project depends on the people concerned.", "ongoing", "私たちの**進行中の**プロジェクトの成功は関係者にかかっている。"]
         ];
+
+        // 番号からセクションと品詞を自動分類して構造化データに変換
+        // Target 1900 の仕様: 各セクション x01-x40=動詞(v), x41-x78=名詞(n), x79-x00=形容詞・その他(a)
+        const ALL_QUESTIONS = RAW_VOCAB_DATA.map(([num, en, ans, jp]) => {
+            const section = num <= 1100 ? 'sec11' : (num <= 1200 ? 'sec12' : 'sec13');
+            const posIndex = ((num - 1) % 100) + 1; // 1 ~ 100
+            const pos = posIndex <= 40 ? 'v' : (posIndex <= 78 ? 'n' : 'a');
+            return { num, section, pos, en, ans, jp };
+        });
+
+        const SECTION_META = {
+            sec11: { label: 'Section 11', short: 'SEC 11' },
+            sec12: { label: 'Section 12', short: 'SEC 12' },
+            sec13: { label: 'Section 13', short: 'SEC 13' },
+            all:   { label: '全範囲 (300語)', short: 'ALL 300' }
+        };
 
         // ==================== 定数・状態管理 ====================
         const QUESTIONS_PER_GAME = 10;
-        const RANKING_KEY = 'target1900_sec11_top3_ranking_v2';
+        const RANKING_KEY_PREFIX = 'target1900_v3_ranking_';
         const THEME_KEY = 'target1900_sec11_theme_v1';
         const SOUND_KEY = 'target1900_sec11_sound_v1';
+        const SECTION_KEY = 'target1900_selected_section_v1';
 
+        let selectedSection = 'sec11';
+        let isRevengeMode = false;
         let currentQuestions = [];
         let currentQuestionIndex = 0;
         let score = 0;
@@ -407,33 +760,42 @@
         };
 
         const elems = {
+            homeHeaderBtn: document.getElementById('home-header-btn'),
+            headerSectionLabel: document.getElementById('header-section-label'),
             soundToggleBtn: document.getElementById('sound-toggle-btn'),
             soundIcon: document.getElementById('sound-icon'),
             soundLabel: document.getElementById('sound-label'),
             themeToggleBtn: document.getElementById('theme-toggle-btn'),
             themeIcon: document.getElementById('theme-icon'),
             themeLabel: document.getElementById('theme-label'),
+            sectionButtons: document.querySelectorAll('.section-btn'),
+            startRankingScope: document.getElementById('start-ranking-scope'),
+            resultRankingScope: document.getElementById('result-ranking-scope'),
             startRankingList: document.getElementById('start-ranking-list'),
             resultRankingList: document.getElementById('result-ranking-list'),
             progress: document.getElementById('progress-text'),
             timer: document.getElementById('timer-text'),
             score: document.getElementById('score-text'),
             questionArea: document.getElementById('question-area'),
+            questionNumBadge: document.getElementById('question-num-badge'),
             questionEn: document.getElementById('question-en'),
             replaySpeechBtn: document.getElementById('replay-speech-btn'),
             jpHintGuide: document.getElementById('jp-hint-guide'),
             questionJa: document.getElementById('question-ja'),
             choices: document.getElementById('choices-container'),
             newRecordBadge: document.getElementById('new-record-badge'),
+            revengeModeBadge: document.getElementById('revenge-mode-badge'),
             finalScore: document.getElementById('final-score'),
             finalTime: document.getElementById('final-time'),
             resultMessage: document.getElementById('result-message'),
+            revengeBtn: document.getElementById('revenge-btn'),
+            backToStartBtn: document.getElementById('back-to-start-btn'),
             filterAllBtn: document.getElementById('filter-all-btn'),
             filterWrongBtn: document.getElementById('filter-wrong-btn'),
             reviewList: document.getElementById('review-list')
         };
 
-        // ==================== 設定（テーマ・音声） ====================
+        // ==================== 設定（テーマ・音声・セクション） ====================
         function applyTheme(theme) {
             currentTheme = theme === 'sepia' ? 'sepia' : 'light';
             if (currentTheme === 'sepia') {
@@ -465,17 +827,43 @@
             } catch (e) {}
         }
 
+        function applySectionSelection(secKey) {
+            selectedSection = SECTION_META[secKey] ? secKey : 'sec11';
+            const meta = SECTION_META[selectedSection];
+
+            elems.headerSectionLabel.textContent = meta.short;
+            elems.startRankingScope.textContent = meta.label;
+            elems.resultRankingScope.textContent = meta.label;
+
+            elems.sectionButtons.forEach(btn => {
+                if (btn.dataset.section === selectedSection) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            renderRanking(elems.startRankingList);
+            try {
+                localStorage.setItem(SECTION_KEY, selectedSection);
+            } catch (e) {}
+        }
+
         function initSettings() {
             let savedTheme = 'light';
             let savedSound = true;
+            let savedSection = 'sec11';
             try {
                 const t = localStorage.getItem(THEME_KEY);
                 if (t === 'sepia' || t === 'light') savedTheme = t;
                 const s = localStorage.getItem(SOUND_KEY);
                 if (s === 'off') savedSound = false;
+                const sec = localStorage.getItem(SECTION_KEY);
+                if (SECTION_META[sec]) savedSection = sec;
             } catch (e) {}
             applyTheme(savedTheme);
             applySoundSetting(savedSound);
+            applySectionSelection(savedSection);
         }
 
         // ==================== Web Audio API（ピンポン効果音・iOS対応） ====================
@@ -507,9 +895,7 @@
                     source.start(0);
                     isAudioUnlocked = true;
                 }
-            } catch (e) {
-                // 非対応環境では無視
-            }
+            } catch (e) {}
         }
 
         // 正解時の明るく澄んだ「ピンポン♪」（B5 -> G5）
@@ -521,9 +907,7 @@
 
                 const triggerChime = () => {
                     const now = ctx.currentTime;
-                    // 1音目：ピン (B5: 987.77 Hz)
                     playChimeTone(ctx, 987.77, now, 0.16, 0.22);
-                    // 2音目：ポン (G5: 783.99 Hz)
                     playChimeTone(ctx, 783.99, now + 0.13, 0.42, 0.25);
                 };
 
@@ -532,9 +916,7 @@
                 } else {
                     triggerChime();
                 }
-            } catch (e) {
-                // 再生失敗時は無視
-            }
+            } catch (e) {}
         }
 
         function playChimeTone(ctx, freq, startTime, duration, volume) {
@@ -544,7 +926,6 @@
             osc.type = 'sine';
             osc.frequency.setValueAtTime(freq, startTime);
 
-            // 柔らかいアタックと自然な減衰
             gain.gain.setValueAtTime(0.001, startTime);
             gain.gain.linearRampToValueAtTime(volume, startTime + 0.015);
             gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
@@ -642,7 +1023,7 @@
             } catch (e) {}
         }
 
-        // ==================== ユーティリティ ====================
+        // ==================== ユーティリティ & 4択自動生成 ====================
         function shuffleArray(array) {
             const arr = [...array];
             for (let i = arr.length - 1; i > 0; i--) {
@@ -652,16 +1033,80 @@
             return arr;
         }
 
+        // 単語の語形パターンを判定（同じ語尾のダミー選択肢を優先選出するため）
+        function getWordFormTag(word) {
+            const lower = word.toLowerCase();
+            if (lower.endsWith('ing')) return 'ing';
+            if (lower.endsWith('ed')) return 'ed';
+            if (lower.endsWith('ies')) return 's';
+            if (lower.endsWith('s') && !lower.endsWith('ss') && !lower.endsWith('us') && !lower.endsWith('is')) return 's';
+            return 'base';
+        }
+
+        // 頭文字の大文字・小文字を正解語に合わせる
+        function matchCapitalization(word, template) {
+            if (!word) return word;
+            const isTemplateUpper = template[0] === template[0].toUpperCase() && template[0] !== template[0].toLowerCase();
+            if (isTemplateUpper) {
+                return word[0].toUpperCase() + word.slice(1);
+            }
+            return word[0].toLowerCase() + word.slice(1);
+        }
+
+        // 品詞と語形を考慮して自然なダミー選択肢を3つ生成
+        function buildChoicesForQuestion(q) {
+            const targetAnsLower = q.ans.toLowerCase();
+            const targetForm = getWordFormTag(q.ans);
+
+            // 1. 同じ品詞かつ同じ語形パターンの候補
+            const samePosAndForm = ALL_QUESTIONS.filter(item =>
+                item.num !== q.num &&
+                item.pos === q.pos &&
+                item.ans.toLowerCase() !== targetAnsLower &&
+                getWordFormTag(item.ans) === targetForm
+            );
+
+            // 2. 同じ品詞の別語形候補（フォールバック用）
+            const samePosOther = ALL_QUESTIONS.filter(item =>
+                item.num !== q.num &&
+                item.pos === q.pos &&
+                item.ans.toLowerCase() !== targetAnsLower &&
+                getWordFormTag(item.ans) !== targetForm
+            );
+
+            const distractors = [];
+            const usedLower = new Set([targetAnsLower]);
+
+            const pickFrom = (pool) => {
+                for (const item of shuffleArray(pool)) {
+                    if (distractors.length >= 3) break;
+                    const candidate = matchCapitalization(item.ans, q.ans);
+                    const candLower = candidate.toLowerCase();
+                    if (!usedLower.has(candLower)) {
+                        usedLower.add(candLower);
+                        distractors.push(candidate);
+                    }
+                }
+            };
+
+            pickFrom(samePosAndForm);
+            if (distractors.length < 3) {
+                pickFrom(samePosOther);
+            }
+
+            return shuffleArray([q.ans, ...distractors]);
+        }
+
         function formatJapanese(jpText) {
             return jpText.replace(/\*\*(.*?)\*\*/g, '<span class="jp-highlight">$1</span>');
         }
 
         function formatFilledEnglish(enText, ansWord) {
-            return enText.replace(/\(\s*\)/, `<span class="review-ans-word">${ansWord}</span>`);
+            return enText.replace(/\(\s*\)/g, `<span class="review-ans-word">${ansWord}</span>`);
         }
 
         function getFullEnglishText(enText, ansWord) {
-            return enText.replace(/\(\s*\)/, ansWord);
+            return enText.replace(/\(\s*\)/g, ansWord);
         }
 
         function showScreen(screenName) {
@@ -673,19 +1118,23 @@
             window.scrollTo({ top: 0, behavior: 'instant' });
         }
 
-        // ==================== ランキング機能 (localStorage) ====================
-        function loadRanking() {
+        // ==================== ランキング機能 (セクション別 localStorage) ====================
+        function getRankingKey(secKey = selectedSection) {
+            return RANKING_KEY_PREFIX + secKey;
+        }
+
+        function loadRanking(secKey = selectedSection) {
             try {
-                const raw = localStorage.getItem(RANKING_KEY);
+                const raw = localStorage.getItem(getRankingKey(secKey));
                 return raw ? JSON.parse(raw) : [];
             } catch (e) {
                 return [];
             }
         }
 
-        function saveRanking(ranking) {
+        function saveRanking(ranking, secKey = selectedSection) {
             try {
-                localStorage.setItem(RANKING_KEY, JSON.stringify(ranking));
+                localStorage.setItem(getRankingKey(secKey), JSON.stringify(ranking));
             } catch (e) {}
         }
 
@@ -715,7 +1164,7 @@
             const medals = ['🥇 1位', '🥈 2位', '🥉 3位'];
 
             if (ranking.length === 0) {
-                containerEl.innerHTML = `<p class="text-center text-muted py-2.5 text-sm">まだ記録がありません</p>`;
+                containerEl.innerHTML = `<p class="text-center text-muted py-2 text-sm">まだ記録がありません</p>`;
                 return;
             }
 
@@ -819,12 +1268,25 @@
         }
 
         // ==================== ゲーム進行ロジック ====================
-        function startGame() {
+        function getPoolForSelectedSection() {
+            if (selectedSection === 'all') return ALL_QUESTIONS;
+            return ALL_QUESTIONS.filter(q => q.section === selectedSection);
+        }
+
+        function startGame(customQuestionList = null) {
             // iOS Safari 対応：ユーザー操作タイミングで AudioContext と SpeechSynthesis を同期アンロック
             unlockAudio();
             unlockSpeech();
 
-            currentQuestions = shuffleArray(ALL_QUESTIONS).slice(0, QUESTIONS_PER_GAME);
+            if (Array.isArray(customQuestionList) && customQuestionList.length > 0) {
+                isRevengeMode = true;
+                currentQuestions = shuffleArray(customQuestionList);
+            } else {
+                isRevengeMode = false;
+                const pool = getPoolForSelectedSection();
+                currentQuestions = shuffleArray(pool).slice(0, QUESTIONS_PER_GAME);
+            }
+
             currentQuestionIndex = 0;
             score = 0;
             answerHistory = [];
@@ -838,18 +1300,20 @@
         function loadQuestion() {
             isAnswering = false;
             const currentQ = currentQuestions[currentQuestionIndex];
+            const totalCount = currentQuestions.length;
 
             // ヘッダー更新
-            elems.progress.textContent = `Q. ${currentQuestionIndex + 1} / ${QUESTIONS_PER_GAME}`;
+            elems.progress.textContent = `Q. ${currentQuestionIndex + 1} / ${totalCount}`;
             elems.score.textContent = `正解: ${score}`;
+            elems.questionNumBadge.textContent = `#${currentQ.num}`;
 
             // 問題文更新（最初は英文のみ表示し、日本語訳は隠す）
             elems.questionEn.textContent = currentQ.en;
             elems.questionJa.innerHTML = formatJapanese(currentQ.jp);
             setJapaneseVisibility(false);
 
-            // 選択肢をシャッフルして描画
-            currentChoices = shuffleArray(currentQ.choices);
+            // 選択肢を動的生成して描画
+            currentChoices = buildChoicesForQuestion(currentQ);
             elems.choices.innerHTML = '';
 
             currentChoices.forEach((choiceWord, index) => {
@@ -877,13 +1341,16 @@
             isAnswering = true;
 
             const currentQ = currentQuestions[currentQuestionIndex];
+            const totalCount = currentQuestions.length;
             const buttons = elems.choices.children;
             const selectedWord = currentChoices[selectedIndex];
             const isCorrect = selectedWord === currentQ.ans;
 
-            // 解答履歴を保存（振り返りリスト用）
+            // 解答履歴を保存（振り返りリスト・リベンジ用）
             answerHistory.push({
                 questionNumber: currentQuestionIndex + 1,
+                rawQuestion: currentQ,
+                num: currentQ.num,
                 en: currentQ.en,
                 jp: currentQ.jp,
                 ans: currentQ.ans,
@@ -897,8 +1364,8 @@
                 playPinPonSound();
             }
 
-            // 10問目解答完了時点でタイマーを即座に停止
-            if (currentQuestionIndex === QUESTIONS_PER_GAME - 1) {
+            // 最終問題解答完了時点でタイマーを即座に停止
+            if (currentQuestionIndex === totalCount - 1) {
                 stopTimer();
             }
 
@@ -923,9 +1390,9 @@
             // 正解時は0.7秒、不正解時は2秒後に自動で次の問題へ
             const delayMs = isCorrect ? 700 : 2000;
             setTimeout(() => {
-                stopSpeech(); // 次の問題・結果画面へ移る際に即座に読み上げ停止
+                stopSpeech();
                 currentQuestionIndex++;
-                if (currentQuestionIndex < QUESTIONS_PER_GAME) {
+                if (currentQuestionIndex < totalCount) {
                     loadQuestion();
                 } else {
                     showResult();
@@ -938,29 +1405,47 @@
             stopSpeech();
             showScreen('result');
 
-            elems.finalScore.textContent = `${score} / ${QUESTIONS_PER_GAME}`;
+            const totalCount = currentQuestions.length;
+            const accuracy = totalCount > 0 ? score / totalCount : 0;
+
+            elems.finalScore.textContent = `${score} / ${totalCount}`;
             elems.finalTime.textContent = `${elapsedSeconds.toFixed(1)}秒`;
 
             let message = '';
-            if (score === QUESTIONS_PER_GAME) message = 'Perfect! 完璧なスピードと正確さ！';
-            else if (score >= 8) message = 'Excellent! 素晴らしい！';
-            else if (score >= 5) message = 'Good job! その調子！';
+            if (score === totalCount) message = 'Perfect! 完璧なスピードと正確さ！';
+            else if (accuracy >= 0.8) message = 'Excellent! 素晴らしい！';
+            else if (accuracy >= 0.5) message = 'Good job! その調子！';
             else message = 'Keep trying! もう一度チャレンジ！';
             elems.resultMessage.textContent = message;
 
-            // ランキング保存＆表示
-            const { isNewRecord, newEntryId } = recordResult(score, elapsedSeconds);
-            if (isNewRecord) {
-                elems.newRecordBadge.classList.remove('hidden');
-            } else {
+            // ランキング保存＆表示（通常モードのみランキング登録）
+            if (isRevengeMode) {
                 elems.newRecordBadge.classList.add('hidden');
+                elems.revengeModeBadge.classList.remove('hidden');
+                renderRanking(elems.resultRankingList, null);
+            } else {
+                elems.revengeModeBadge.classList.add('hidden');
+                const { isNewRecord, newEntryId } = recordResult(score, elapsedSeconds);
+                if (isNewRecord) {
+                    elems.newRecordBadge.classList.remove('hidden');
+                } else {
+                    elems.newRecordBadge.classList.add('hidden');
+                }
+                renderRanking(elems.resultRankingList, isNewRecord ? newEntryId : null);
             }
-            renderRanking(elems.resultRankingList, isNewRecord ? newEntryId : null);
+
+            // 間違えた問題の数に応じてリベンジボタンの表示を切替
+            const wrongItems = answerHistory.filter(item => !item.isCorrect);
+            if (wrongItems.length > 0) {
+                elems.revengeBtn.classList.remove('hidden');
+                elems.revengeBtn.textContent = `🔥 間違えた ${wrongItems.length} 問だけ再挑戦`;
+            } else {
+                elems.revengeBtn.classList.add('hidden');
+            }
 
             // フィルターボタンの件数更新＆振り返りリスト描画
-            const wrongCount = answerHistory.filter(item => !item.isCorrect).length;
             elems.filterAllBtn.textContent = `すべて (${answerHistory.length})`;
-            elems.filterWrongBtn.textContent = `間違えた問題のみ (${wrongCount})`;
+            elems.filterWrongBtn.textContent = `間違えた問題のみ (${wrongItems.length})`;
             setReviewFilter('all');
         }
 
@@ -996,13 +1481,11 @@
                 const card = document.createElement('div');
                 card.className = 'card-surface rounded-2xl p-4 shadow-sm space-y-2.5';
 
-                // バッジスタイル
                 const badgeStyle = item.isCorrect
                     ? 'background-color: var(--correct-bg); color: var(--correct-text); border: 1px solid var(--correct-border);'
                     : 'background-color: var(--wrong-bg); color: var(--wrong-text); border: 1px solid var(--wrong-border);';
                 const badgeText = item.isCorrect ? '○ 正解' : '× 不正解';
 
-                // 選択肢HTML生成
                 const choicesHtml = item.choices.map(choice => {
                     const isAns = choice === item.ans;
                     const isSelected = choice === item.selectedWord;
@@ -1033,6 +1516,7 @@
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
                             <span class="text-sm sm:text-base font-extrabold text-muted">Q${item.questionNumber}</span>
+                            <span class="text-xs font-mono font-bold text-muted subtle-surface px-1.5 py-0.5 rounded">#${item.num}</span>
                             <span class="px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-extrabold" style="${badgeStyle}">${badgeText}</span>
                         </div>
                         <button type="button" class="review-speak-btn control-btn w-9 h-9 rounded-full flex items-center justify-center text-sm" title="正解入りの英文を読み上げる" aria-label="正解入りの英文を読み上げる">
@@ -1050,7 +1534,6 @@
                     </div>
                 `;
 
-                // 振り返りカードの読み上げボタン（正解単語が入った完全な英文を読み上げ）
                 const speakBtn = card.querySelector('.review-speak-btn');
                 speakBtn.addEventListener('touchstart', unlockAudio, { passive: true });
                 speakBtn.addEventListener('click', () => {
@@ -1062,7 +1545,16 @@
             });
         }
 
+        function goToStartScreen() {
+            stopTimer();
+            stopSpeech();
+            renderRanking(elems.startRankingList);
+            showScreen('start');
+        }
+
         // ==================== イベントリスナー ====================
+        elems.homeHeaderBtn.addEventListener('click', goToStartScreen);
+
         elems.themeToggleBtn.addEventListener('click', () => {
             applyTheme(currentTheme === 'light' ? 'sepia' : 'light');
         });
@@ -1076,10 +1568,28 @@
             }
         });
 
+        elems.sectionButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                applySectionSelection(btn.dataset.section);
+            });
+        });
+
         document.getElementById('start-btn').addEventListener('touchstart', unlockAudio, { passive: true });
-        document.getElementById('start-btn').addEventListener('click', startGame);
+        document.getElementById('start-btn').addEventListener('click', () => startGame());
         document.getElementById('retry-btn').addEventListener('touchstart', unlockAudio, { passive: true });
-        document.getElementById('retry-btn').addEventListener('click', startGame);
+        document.getElementById('retry-btn').addEventListener('click', () => startGame());
+
+        elems.revengeBtn.addEventListener('touchstart', unlockAudio, { passive: true });
+        elems.revengeBtn.addEventListener('click', () => {
+            const wrongQuestions = answerHistory
+                .filter(item => !item.isCorrect)
+                .map(item => item.rawQuestion);
+            if (wrongQuestions.length > 0) {
+                startGame(wrongQuestions);
+            }
+        });
+
+        elems.backToStartBtn.addEventListener('click', goToStartScreen);
 
         // スタート画面の音声テストボタン（ロック解除＋ピンポン音＋英語読み上げテスト）
         const soundTestBtn = document.getElementById('sound-test-btn');
@@ -1148,7 +1658,6 @@
 
         // 初期化
         initSettings();
-        renderRanking(elems.startRankingList);
     </script>
 </body>
 </html>
