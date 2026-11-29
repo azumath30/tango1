@@ -1364,6 +1364,9 @@
                 playPinPonSound();
             }
 
+            // 正解・不正解にかかわらず、選択した単語を読み上げる
+            speakEnglish(selectedWord);
+
             // 最終問題解答完了時点でタイマーを即座に停止
             if (currentQuestionIndex === totalCount - 1) {
                 stopTimer();
@@ -1387,8 +1390,8 @@
 
             elems.score.textContent = `正解: ${score}`;
 
-            // 正解時は0.7秒、不正解時は2秒後に自動で次の問題へ
-            const delayMs = isCorrect ? 700 : 2000;
+            // 選んだ単語の読み上げが途中で切れにくいよう、正解時は1.1秒、不正解時は2秒後に自動で次の問題へ
+            const delayMs = isCorrect ? 1100 : 2000;
             setTimeout(() => {
                 stopSpeech();
                 currentQuestionIndex++;
